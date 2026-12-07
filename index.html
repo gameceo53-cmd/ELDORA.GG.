@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELDORA.GG — Gaming Marketplace · Direct Binance &amp; Trust Wallet Payments</title>
+  <meta name="description" content="Buy & sell gaming currency, accounts, top-ups, items, boosting & gift cards. Pay directly via Binance or Trust Wallet (USDT on Polygon, BSC BEP-20, Arbitrum, Base & ERC-20) with zero backend required." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1014;
+      --bg-soft: #12141b;
+      --card: #161821;
+      --card-hover: #1d202c;
+      --input: #0e1017;
+      --border: #262a37;
+      --border-strong: #343a4d;
+      --text: #f4f5f7;
+      --muted: #9ca3b5;
+      --dim: #6b7285;
+      --gold: #ffc20a;
+      --gold-hover: #ffd13b;
+      --binance: #f3ba2f;
+      --trust: #48ff91;
+      --emerald: #00c853;
+      --trustpilot: #00b67a;
+      --danger: #ff4757;
+      --purple: #a855f7;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    ::selection { background: rgba(255, 194, 10, 0.28); color: #fff; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2b3040; border-radius: 999px; }
+
+    /* Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(18, 20, 27, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #222634;
+    }
+    .nav-inner {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand span.accent { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd0dc;
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: rgba(255, 194, 10, 0.13);
+      color: var(--gold);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .currency-select {
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+    .currency-select:focus { border-color: var(--gold); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: 0.16s ease;
+      border: 1px solid transparent;
+    }
+    .btn-rect { border-radius: 12px; padding: 11px 18px; font-size: 13px; }
+    .btn-gold {
+      background: var(--gold);
+      color: #0f1014;
+      box-shadow: 0 0 26px -8px rgba(255, 194, 10, 0.55);
+    }
+    .btn-gold:hover { background: var(--gold-hover); transform: translateY(-1px); }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #04170b;
+      box-shadow: 0 0 26px -8px rgba(0, 200, 83, 0.45);
+    }
+    .btn-emerald:hover { background: #00dc5c; }
+    .btn-emerald-soft {
+      background: rgba(0, 200, 83, 0.12);
+      border-color: rgba(0, 200, 83, 0.4);
+      color: var(--emerald);
+    }
+    .btn-emerald-soft:hover { background: rgba(0, 200, 83, 0.22); }
+    .btn-gold-soft {
+      background: rgba(255, 194, 10, 0.1);
+      border-color: rgba(255, 194, 10, 0.4);
+      color: var(--gold);
+    }
+    .btn-gold-soft:hover { background: rgba(255, 194, 10, 0.2); }
+    .btn-ghost {
+      background: var(--card);
+      border-color: var(--border);
+      color: #e4e7ee;
+    }
+    .btn-ghost:hover { border-color: #4a5168; background: var(--card-hover); }
+    .btn-trust {
+      background: rgba(72, 255, 145, 0.1);
+      border-color: rgba(72, 255, 145, 0.4);
+      color: var(--trust);
+    }
+    .btn-trust:hover { background: rgba(72, 255, 145, 0.18); }
+
+    .badge-count {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #0f1014;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid #222634;
+      background:
+        radial-gradient(ellipse 60% 80% at 85% 40%, rgba(255, 194, 10, 0.2), transparent 65%),
+        radial-gradient(ellipse 45% 65% at 70% 75%, rgba(168, 85, 247, 0.16), transparent 65%),
+        radial-gradient(ellipse 40% 50% at 15% 15%, rgba(0, 200, 83, 0.08), transparent 60%),
+        #0a0b0f;
+      padding: 54px 0 60px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(20, 23, 32, 0.9);
+      border: 1px solid rgba(0, 200, 83, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      color: #d8ffe6;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.8vw, 54px);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(90deg, #ffe270 0%, #ffc20a 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: #c5cbd8;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+    .search-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(20, 22, 31, 0.96);
+      border: 1px solid #32374a;
+      max-width: 610px;
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.85);
+      margin-bottom: 16px;
+    }
+    .search-shell:focus-within { border-color: var(--gold); }
+    .search-shell input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: #fff;
+    }
+    .search-shell input::placeholder { color: var(--dim); }
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(22, 25, 35, 0.9);
+      border: 1px solid var(--border);
+      color: #d6dbe6;
+      transition: 0.15s ease;
+    }
+    .pill:hover, .pill.active {
+      background: rgba(255, 194, 10, 0.15);
+      border-color: rgba(255, 194, 10, 0.55);
+      color: var(--gold);
+    }
+
+    /* Hero Wallet Card */
+    .hero-wallet-card {
+      background: linear-gradient(155deg, rgba(28, 25, 16, 0.95), rgba(18, 20, 28, 0.96));
+      border: 1px solid rgba(255, 194, 10, 0.35);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      display: inline-block;
+    }
+    .addr-box {
+      background: #0c0e14;
+      border: 1px solid #2e3448;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      word-break: break-all;
+      user-select: all;
+      line-height: 1.5;
+    }
+    .addr-hi { color: var(--gold); font-weight: 800; }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--bg-soft);
+      border-bottom: 1px solid #202431;
+      padding: 16px 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .trust-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 17px;
+      background: rgba(255, 194, 10, 0.12);
+      color: var(--gold);
+    }
+    .trust-icon.green { background: rgba(0, 200, 83, 0.12); color: var(--emerald); }
+    .trust-icon.purple { background: rgba(168, 85, 247, 0.14); color: #c084fc; }
+    .trust-stars { display: inline-flex; gap: 2px; }
+    .star-box {
+      width: 17px;
+      height: 17px;
+      border-radius: 3px;
+      background: var(--trustpilot);
+      color: #fff;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sections */
+    main { padding: 48px 0 72px; display: flex; flex-direction: column; gap: 56px; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .sec-title { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; }
+    .sec-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .game-card {
+      position: relative;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      overflow: hidden;
+      transition: 0.18s ease;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+    }
+    .game-card:hover, .game-card.selected {
+      border-color: rgba(255, 194, 10, 0.7);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -22px rgba(255, 194, 10, 0.35);
+    }
+    .game-banner {
+      height: 112px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,11,15,0.12) 0%, rgba(22,24,33,0.94) 100%);
+      pointer-events: none;
+    }
+    .game-banner > * { position: relative; z-index: 1; }
+    .game-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tag-gold { background: var(--gold); color: #0f1014; }
+    .tag-dark { background: rgba(12, 14, 20, 0.8); border: 1px solid rgba(255,255,255,0.12); color: #e2e6ef; }
+    .tag-emerald { background: rgba(0, 200, 83, 0.16); border: 1px solid rgba(0, 200, 83, 0.35); color: #6ef7a5; }
+    .tag-red { background: var(--danger); color: #fff; }
+    .game-body {
+      padding: 10px 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid #222634;
+      background: #13151d;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Filter Toolbar & Calculator */
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .field {
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: #fff;
+      outline: none;
+    }
+    .field:focus { border-color: var(--gold); }
+    .calc-bar {
+      background: linear-gradient(90deg, #1f1b10 0%, #171923 55%, #141720 100%);
+      border: 1px solid rgba(255, 194, 10, 0.35);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* Offers Grid */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .offer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.18s ease;
+    }
+    .offer-card:hover {
+      border-color: rgba(255, 194, 10, 0.65);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+    .offer-top {
+      height: 108px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .offer-top::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,11,16,0.18) 0%, rgba(22,24,33,0.96) 100%);
+      pointer-events: none;
+    }
+    .offer-top > * { position: relative; z-index: 1; }
+    .offer-content {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .offer-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #fff;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 38px;
+    }
+    .spec-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .spec-chip {
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: #101218;
+      border: 1px solid #262a37;
+      font-size: 11px;
+      color: #c5cbd8;
+      font-weight: 500;
+    }
+    .offer-price-row {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #242836;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price-main { font-size: 19px; font-weight: 800; color: #fff; line-height: 1.1; }
+    .offer-card:hover .price-main { color: var(--gold); }
+    .price-old { font-size: 11px; color: var(--dim); text-decoration: line-through; margin-left: 4px; }
+    .offer-seller {
+      padding-top: 9px;
+      border-top: 1px solid #202430;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #0f1014;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .avatar .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.5px solid var(--card);
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+    }
+
+    /* Direct Crypto Payment Section */
+    .crypto-section {
+      border-radius: 26px;
+      background: linear-gradient(135deg, #1b180e 0%, #141722 52%, #0f1c16 100%);
+      border: 1px solid rgba(255, 194, 10, 0.36);
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 26px 70px -28px rgba(0, 0, 0, 0.9);
+    }
+    .crypto-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .wallet-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .wallet-choice {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(14, 16, 23, 0.92);
+      border: 1px solid var(--border);
+      text-align: left;
+      transition: 0.16s ease;
+    }
+    .wallet-choice:hover { border-color: #4b5268; }
+    .wallet-choice.active-binance {
+      background: rgba(243, 186, 47, 0.12);
+      border-color: var(--binance);
+      box-shadow: 0 0 24px -10px rgba(243, 186, 47, 0.55);
+    }
+    .wallet-choice.active-trust {
+      background: rgba(72, 255, 145, 0.1);
+      border-color: var(--trust);
+      box-shadow: 0 0 24px -10px rgba(72, 255, 145, 0.45);
+    }
+    .net-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .net-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #0e1017;
+      border: 1px solid var(--border);
+      color: #d2d7e2;
+      transition: 0.15s ease;
+    }
+    .net-pill:hover { border-color: #4b5268; }
+    .net-pill.active {
+      background: rgba(255, 194, 10, 0.16);
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .net-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .token-pill {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #0e1017;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: 0.15s ease;
+    }
+    .token-pill.active {
+      background: rgba(0, 200, 83, 0.17);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .steps-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      color: #d0d5e0;
+      line-height: 1.48;
+    }
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 194, 10, 0.15);
+      border: 1px solid rgba(255, 194, 10, 0.35);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .warn-box {
+      background: rgba(255, 194, 10, 0.08);
+      border: 1px solid rgba(255, 194, 10, 0.28);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 11px;
+      color: #fde68a;
+      line-height: 1.45;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #202431;
+      background: #0b0c10;
+      padding: 36px 0;
+      font-size: 12px;
+      color: var(--dim);
+    }
+    .pay-badges { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pay-badge {
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: #151822;
+      border: 1px solid #262b3b;
+      color: #cbd0dc;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .pay-badge.hi {
+      background: #1d190f;
+      border-color: rgba(255, 194, 10, 0.4);
+      color: var(--gold);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      background: #14161f;
+      border: 1px solid #30364a;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 90px -15px rgba(0, 0, 0, 0.92);
+      animation: popIn 0.16s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-head {
+      padding: 16px 22px;
+      background: #0f1118;
+      border-bottom: 1px solid #232838;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #1a1d28;
+      border: 1px solid #2a2f42;
+      color: #b4bac8;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .close-btn:hover { color: #fff; border-color: #4b5268; }
+    .qr-panel {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: #0d0f16;
+      border: 1px solid #2d3347;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .qr-box {
+      width: 146px;
+      height: 146px;
+      border-radius: 14px;
+      background: #fff;
+      padding: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 10px 28px -10px rgba(0,0,0,0.7);
+    }
+    .qr-box svg { width: 100%; height: 100%; display: block; border-radius: 6px; }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0e1017;
+      border: 1px solid #2d3347;
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #1a1e2b;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .qty-btn:hover { background: var(--gold); color: #0f1014; }
+    .receipt-box {
+      background: #0d0f16;
+      border: 1px solid #262b3b;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(19, 32, 24, 0.96);
+      border: 1px solid rgba(0, 200, 83, 0.45);
+      color: #d8ffe6;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8);
+      animation: popIn 0.16s ease-out;
+    }
+    .toast.gold {
+      background: rgba(29, 25, 14, 0.96);
+      border-color: rgba(255, 194, 10, 0.45);
+      color: #fef3c7;
+    }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .label-xs { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+
+    @media (max-width: 1100px) {
+      .offers-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .games-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid, .crypto-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .offers-grid, .reviews-grid, .games-grid, .wallet-cards, .form-grid-2 { grid-template-columns: 1fr; }
+      .qr-panel { flex-direction: column; align-items: center; }
+      .crypto-section { padding: 20px; }
+      .hero { padding: 36px 0 42px; }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" onclick="resetFilters()">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="egold" x1="4" y1="3" x2="36" y2="37" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE169"/>
+              <stop offset="50%" stop-color="#FFC20A"/>
+              <stop offset="100%" stop-color="#D99000"/>
+            </linearGradient>
+          </defs>
+          <path d="M20 2.5L35 8.5V19.5C35 28.6 28.6 34.7 20 38C11.4 34.7 5 28.6 5 19.5V8.5L20 2.5Z" fill="url(#egold)"/>
+          <path d="M20 6.2L31.4 10.8V19.3C31.4 26.2 26.6 31.1 20 33.8C13.4 31.1 8.6 26.2 8.6 19.3V10.8L20 6.2Z" fill="#0F1014"/>
+          <path d="M14 13.5H26V16.8H17.5V18.8H24.4V21.9H17.5V24H26.2V27.3H14V13.5Z" fill="url(#egold)"/>
+          <path d="M20 8.5L22.2 11.8H17.8L20 8.5Z" fill="#FFE169"/>
+        </svg>
+        <span>ELDORA<span class="accent">.GG</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Categories">
+        <button class="nav-link active" data-nav-cat="all" onclick="selectCategory('all', true)">All</button>
+        <button class="nav-link" data-nav-cat="currency" onclick="selectCategory('currency', true)">Currency</button>
+        <button class="nav-link" data-nav-cat="accounts" onclick="selectCategory('accounts', true)">Accounts</button>
+        <button class="nav-link" data-nav-cat="topups" onclick="selectCategory('topups', true)">Top Ups</button>
+        <button class="nav-link" data-nav-cat="items" onclick="selectCategory('items', true)">Items</button>
+        <button class="nav-link" data-nav-cat="boosting" onclick="selectCategory('boosting', true)">Boosting</button>
+        <button class="nav-link" data-nav-cat="giftcards" onclick="selectCategory('giftcards', true)">Gift Cards</button>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="currencySelect" class="currency-select hide-sm" onchange="changeCurrency(this.value)" aria-label="Currency">
+          <option value="USD">USD $</option>
+          <option value="EUR">EUR €</option>
+          <option value="GBP">GBP £</option>
+        </select>
+        <button class="btn btn-emerald-soft" onclick="openDirectPayModal()">
+          ⚡ Pay Crypto
+        </button>
+        <button class="btn btn-gold-soft hide-sm" onclick="openSellModal()">
+          + Sell
+        </button>
+        <button class="btn btn-ghost" onclick="openReceiptsModal()">
+          Receipts <span id="receiptBadge" class="badge-count" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          <span>Direct Binance &amp; Trust Wallet Payments · 0% Extra Crypto Fee</span>
+        </div>
+        <h1>
+          The Ultimate Marketplace
+          <span class="gold-gradient-text">for True Gamers.</span>
+        </h1>
+        <p class="hero-sub">
+          Buy and sell OSRS Gold, Valorant Accounts, Robux, Fortnite OG skins, CS2 knives, and top-ups. Send <strong style="color:#fff">USDT on Polygon / EVM</strong> directly to our verified wallet — no backend, login, or database required.
+        </p>
+
+        <form class="search-shell" onsubmit="event.preventDefault(); document.getElementById('offers-section').scrollIntoView({behavior:'smooth'});">
+          <span style="padding-left:10px;color:var(--muted)">🔍</span>
+          <input id="heroSearch" type="text" placeholder="Search OSRS Gold, Valorant Immortal, Robux, CS2 Butterfly..." oninput="syncSearch(this.value)" />
+          <button type="submit" class="btn btn-gold btn-rect">Search</button>
+        </form>
+
+        <div class="quick-pills">
+          <span style="font-size:12px;font-weight:700;color:var(--muted)">Trending:</span>
+          <button class="pill" onclick="quickFilter('osrs','currency')">OSRS Gold</button>
+          <button class="pill" onclick="quickFilter('valorant','accounts')">Valorant Accounts</button>
+          <button class="pill" onclick="quickFilter('roblox','currency')">Tax-Covered Robux</button>
+          <button class="pill" onclick="quickFilter('fortnite','accounts')">Fortnite OG</button>
+          <button class="pill" onclick="quickFilter('cs2','items')">CS2 Knives</button>
+          <button class="pill" onclick="quickFilter('genshin','topups')">Genshin Crystals</button>
+        </div>
+      </div>
+
+      <!-- Hero Direct Wallet Box -->
+      <div class="hero-wallet-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--emerald);display:inline-flex;align-items:center;gap:7px">
+            <span class="live-dot"></span> Verified Receiving Wallet
+          </span>
+          <span class="tag tag-gold">Polygon · EVM</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="tag tag-dark" style="padding:5px 10px;font-size:11px;color:var(--binance);border-color:rgba(243,186,47,0.35)">◆ Binance</span>
+          <span class="tag tag-dark" style="padding:5px 10px;font-size:11px;color:var(--trust);border-color:rgba(72,255,145,0.35)">🛡 Trust Wallet</span>
+          <span style="font-size:11px;color:var(--muted)">USDT · USDC</span>
+        </div>
+
+        <div class="addr-box" id="heroAddrText">
+          <span class="addr-hi">0x594e</span>3327717efECB8A96E747fC714bCAE4D7<span class="addr-hi">1Dc5</span>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-gold btn-rect" style="flex:1" id="heroCopyBtn" onclick="copyWalletAddress('heroCopyBtn')">
+            📋 Copy Wallet Address
+          </button>
+          <button class="btn btn-ghost btn-rect" onclick="openDirectPayModal()">
+            QR &amp; Guide
+          </button>
+        </div>
+
+        <p style="font-size:11px;color:var(--muted);line-height:1.45">
+          Supports <strong style="color:#fff">Polygon PoS (~$0.01 fee)</strong>, BSC (BEP-20), Arbitrum One, Base &amp; Ethereum (ERC-20).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST METRICS -->
+  <section class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <div class="trust-stars" aria-label="5 out of 5 stars">
+          <span class="star-box">★</span><span class="star-box">★</span><span class="star-box">★</span><span class="star-box">★</span><span class="star-box">★</span>
+        </div>
+        <div>
+          <div style="font-size:14px;font-weight:800" class="tabular">4.8 / 5.0</div>
+          <div style="font-size:11px;color:var(--muted)">82,400+ verified reviews</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon green">🛡</div>
+        <div>
+          <div style="font-size:14px;font-weight:800">Direct On-Chain</div>
+          <div style="font-size:11px;color:var(--muted)">Binance &amp; Trust Wallet ready</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon purple">◈</div>
+        <div>
+          <div style="font-size:14px;font-weight:800">Polygon · ~$0.01</div>
+          <div style="font-size:11px;color:var(--muted)">USDT, USDC &amp; 5 EVM chains</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">⚡</div>
+        <div>
+          <div style="font-size:14px;font-weight:800">&lt; 5 Minutes</div>
+          <div style="font-size:11px;color:var(--muted)">Fast automated delivery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- POPULAR GAMES -->
+    <section id="games-section">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Popular Games</h2>
+          <p class="sec-sub">Select a game to filter live offers, or browse the full catalog below.</p>
+        </div>
+        <button class="btn btn-ghost" onclick="selectGame('all')">Show All Games</button>
+      </div>
+      <div id="gamesGrid" class="games-grid"></div>
+    </section>
+
+    <!-- OFFERS MARKETPLACE -->
+    <section id="offers-section">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" id="offersHeading">Featured Verified Offers</h2>
+          <p class="sec-sub">Click <strong>Buy Now</strong> on any listing to open the Binance &amp; Trust Wallet checkout modal.</p>
+        </div>
+        <div style="font-size:12px;color:var(--muted)" class="tabular">
+          Showing <strong id="offerCount" style="color:#fff">0</strong> offers
+        </div>
+      </div>
+
+      <!-- Category Pills + Filter Controls -->
+      <div class="toolbar">
+        <div class="toolbar-row" id="categoryTabs"></div>
+        <div class="toolbar-row">
+          <input id="filterSearch" class="field" style="flex:1;min-width:200px" type="text" placeholder="Filter by title, game, skins, server, or seller..." oninput="syncSearch(this.value)" />
+          <select id="filterGame" class="field" onchange="selectGame(this.value)">
+            <option value="all">All Games</option>
+          </select>
+          <select id="filterSort" class="field" onchange="state.sort=this.value; renderOffers()">
+            <option value="recommended">Sort: Recommended</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="fast">Fastest Delivery</option>
+            <option value="rating">Top Rated Seller</option>
+          </select>
+          <button id="toggleInstant" class="pill" onclick="toggleFilter('instantOnly')">⚡ Instant Only</button>
+          <button id="toggleOnline" class="pill" onclick="toggleFilter('onlineOnly')">● Online Sellers</button>
+          <button class="pill" onclick="resetFilters()">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- Optional Currency Quantity Calculator (shown when currency tab is active) -->
+      <div id="currencyCalc" class="calc-bar" style="display:none">
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#fff">🧮 Quick Currency Quantity Calculator</div>
+          <div style="font-size:12px;color:var(--muted)">Set your desired units to preview total USDT prices before opening checkout.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <input id="calcQtyInput" type="number" min="1" max="50000" value="10" class="field tabular" style="width:92px;font-weight:800;text-align:center" oninput="updateCalcQty(this.value)" />
+          <button class="pill" onclick="updateCalcQty(1)">1×</button>
+          <button class="pill" onclick="updateCalcQty(5)">5×</button>
+          <button class="pill" onclick="updateCalcQty(10)">10×</button>
+          <button class="pill" onclick="updateCalcQty(50)">50×</button>
+          <button class="pill" onclick="updateCalcQty(100)">100×</button>
+        </div>
+      </div>
+
+      <div id="offersGrid" class="offers-grid"></div>
+    </section>
+
+    <!-- DEDICATED DIRECT CRYPTO PAYMENT SECTION -->
+    <section id="crypto-pay" class="crypto-section">
+      <div class="crypto-grid">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div>
+            <span class="tag tag-gold" style="margin-bottom:10px">⚡ Direct Crypto Payments · No Backend Required</span>
+            <h2 class="sec-title" style="margin-top:6px">Pay Directly via Binance or Trust Wallet</h2>
+            <p class="sec-sub" style="color:#cfd5e1;max-width:600px">
+              Send <strong style="color:#fff">USDT</strong>, <strong style="color:#fff">USDC</strong>, or native tokens straight to our verified EVM address below. Recommended: <strong style="color:#d8b4fe">USDT on Polygon PoS</strong> (~$0.01 fee, ~30s confirmation).
+            </p>
+          </div>
+
+          <!-- Wallet Provider Switch -->
+          <div class="wallet-cards">
+            <button id="secBtnBinance" class="wallet-choice active-binance" onclick="setSectionWallet('binance')">
+              <svg width="38" height="38" viewBox="0 0 32 32" fill="none" style="flex-shrink:0"><rect width="32" height="32" rx="9" fill="#F3BA2F" fill-opacity="0.16"/><path d="M16 6.5L19.6 10.1L12.7 17L9.1 13.4L16 6.5ZM16 12.6L19.4 16L16 19.4L12.6 16L16 12.6ZM22.9 13.4L26.5 17L22.9 20.6L19.3 17L22.9 13.4ZM9.1 17L12.7 20.6L16 23.9L19.3 20.6L22.9 24.2L16 31.1L9.1 24.2L5.5 20.6L9.1 17Z" transform="translate(0 -2.4) scale(1 0.94)" fill="#F3BA2F"/><path d="M5.5 16L8.3 13.2L11.1 16L8.3 18.8L5.5 16Z" fill="#F3BA2F"/></svg>
+              <div>
+                <div style="font-size:14px;font-weight:800;color:#fff">Binance</div>
+                <div style="font-size:11px;color:var(--muted)">Withdraw USDT · Polygon / BEP-20</div>
+              </div>
+            </button>
+            <button id="secBtnTrust" class="wallet-choice" onclick="setSectionWallet('trust_wallet')">
+              <svg width="38" height="38" viewBox="0 0 32 32" fill="none" style="flex-shrink:0"><rect width="32" height="32" rx="9" fill="#3375BB" fill-opacity="0.24"/><path d="M16 6.2C19.5 8.9 23.2 9.1 24.7 9.1C24.5 18.8 21.8 22.9 16 26.2C10.2 22.9 7.5 18.8 7.3 9.1C8.8 9.1 12.5 8.9 16 6.2Z" stroke="#48FF91" stroke-width="2.2" stroke-linejoin="round" fill="#0500FF" fill-opacity="0.55"/><path d="M16 8.2C18.7 10.2 21.5 10.6 22.8 10.7C22.6 17.8 20.6 21.1 16 23.9V8.2Z" fill="#48FF91" fill-opacity="0.85"/></svg>
+              <div>
+                <div style="font-size:14px;font-weight:800;color:#fff">Trust Wallet</div>
+                <div style="font-size:11px;color:var(--muted)">Direct Send · QR &amp; Deep Link</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Network Selector -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px;flex-wrap:wrap;gap:6px">
+              <span style="font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)">Select EVM Network</span>
+              <span id="secNetMeta" style="color:var(--muted)">Est. Fee: <strong style="color:var(--emerald)">~$0.01</strong> · ~30 sec</span>
+            </div>
+            <div id="secNetPills" class="net-pills"></div>
+          </div>
+
+          <!-- Official Wallet Address Box -->
+          <div style="background:#0d0f16;border:1px solid #2e3448;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px">
+              <span style="font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#e5e7eb">
+                🛡 <span id="secAddrLabel">Receiving Wallet Address (Polygon PoS · USDT)</span>
+              </span>
+              <a id="secExplorerLink" href="https://polygonscan.com/address/0x594e3327717efECB8A96E747fC714bCAE4D71Dc5" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:700">
+                View on Polygonscan ↗
+              </a>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <div class="addr-box" style="flex:1;min-width:220px;font-size:13px">
+                <span class="addr-hi">0x594e</span>3327717efECB8A96E747fC714bCAE4D7<span class="addr-hi">1Dc5</span>
+              </div>
+              <button id="secCopyBtn" class="btn btn-gold btn-rect" onclick="copyWalletAddress('secCopyBtn')">
+                📋 Copy Wallet Address
+              </button>
+            </div>
+            <div class="warn-box">
+              ⚠️ This single EVM address accepts tokens on <strong>Polygon, BSC (BEP-20), Arbitrum One, Base &amp; Ethereum (ERC-20)</strong>. Never send funds via TRC-20 (Tron), Solana, or Bitcoin networks.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Instructions & Quick Launch Card -->
+        <div style="background:#0e1017;border:1px solid #262b3b;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px">
+          <div>
+            <span class="label-xs" style="text-transform:uppercase;letter-spacing:0.06em">Quick Custom Amount (USD / USDT)</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+              <button class="pill" onclick="setSectionAmount(10)">$10</button>
+              <button class="pill" onclick="setSectionAmount(25)">$25</button>
+              <button class="pill active" onclick="setSectionAmount(50)">$50</button>
+              <button class="pill" onclick="setSectionAmount(100)">$100</button>
+              <button class="pill" onclick="setSectionAmount(250)">$250</button>
+              <input id="secAmountInput" type="number" min="1" step="0.01" value="50" class="field tabular" style="width:86px;padding:6px 10px;font-weight:800" oninput="renderSectionPayment()" />
+            </div>
+          </div>
+
+          <div style="border-top:1px solid #222636;padding-top:14px">
+            <div id="secStepsTitle" style="font-size:13px;font-weight:800;margin-bottom:10px">How to pay with Binance (USDT · Polygon)</div>
+            <ol id="secStepsList" class="steps-list"></ol>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px">
+            <button id="secOpenModalBtn" class="btn btn-gold btn-rect" style="width:100%" onclick="openDirectPayModal(Number(document.getElementById('secAmountInput').value)||50, secState.provider, secState.networkId)">
+              Open Checkout Modal &amp; QR Code ($50.00) →
+            </button>
+            <a id="secTrustDeepLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-trust btn-rect" style="width:100%;display:none">
+              Open Directly in Trust Wallet ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED REVIEWS -->
+    <section>
+      <div class="sec-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <div class="trust-stars">
+              <span class="star-box">★</span><span class="star-box">★</span><span class="star-box">★</span><span class="star-box">★</span><span class="star-box">★</span>
+            </div>
+            <span style="font-size:11px;font-weight:800;color:var(--trustpilot);text-transform:uppercase;letter-spacing:0.06em">Excellent · 4.8 / 5</span>
+          </div>
+          <h2 class="sec-title">Recent Verified Buyer Reviews</h2>
+        </div>
+        <span style="font-size:12px;color:var(--muted)">100% verified gaming trades</span>
+      </div>
+      <div id="reviewsGrid" class="reviews-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-weight:800;color:#fff;font-size:15px">ELDORA<span style="color:var(--gold)">.GG</span> <span style="font-weight:500;color:var(--muted);font-size:12px">· Standalone Single-File Marketplace</span></div>
+        <div>Official EVM Wallet: <code class="mono" style="color:var(--gold)">0x594e3327717efECB8A96E747fC714bCAE4D71Dc5</code></div>
+        <div>© 2026 Eldora.gg. Runs 100% client-side with zero backend or database required.</div>
+      </div>
+      <div class="pay-badges">
+        <span class="pay-badge hi">Binance</span>
+        <span class="pay-badge hi">Trust Wallet</span>
+        <span class="pay-badge hi">USDT (Polygon)</span>
+        <span class="pay-badge">BSC BEP-20</span>
+        <span class="pay-badge">Arbitrum One</span>
+        <span class="pay-badge">Base</span>
+        <span class="pay-badge">Ethereum ERC-20</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DIRECT CRYPTO CHECKOUT MODAL -->
+  <div id="payModalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closePayModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Direct Crypto Checkout">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:16px;font-weight:800;color:#fff">Direct Crypto Payment Checkout</div>
+          <div style="font-size:11px;color:var(--muted)">Binance &amp; Trust Wallet · <span style="color:var(--emerald);font-weight:700">Zero Backend · Direct P2P</span></div>
+        </div>
+        <button class="close-btn" onclick="closePayModal()" aria-label="Close modal">×</button>
+      </div>
+
+      <div id="payModalBody" class="modal-body">
+        <!-- View 1: Payment Instructions -->
+        <div id="payStepForm" style="display:flex;flex-direction:column;gap:16px">
+          <!-- Order Summary -->
+          <div style="background:linear-gradient(90deg,#1f1b10 0%,#161924 60%,#111c16 100%);border:1px solid rgba(255,194,10,0.34);border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+            <div style="min-width:0;flex:1">
+              <div style="font-size:10px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em" id="mRefLabel">REF: ELD-CRYPTO-000000</div>
+              <div style="font-size:14px;font-weight:800;color:#fff;margin-top:2px" id="mItemTitle">Direct ELDORA.GG Payment</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px" id="mItemMeta">0% extra direct crypto fee</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <div id="mQtyWrap" class="qty-stepper" style="display:none">
+                <button type="button" class="qty-btn" onclick="stepModalQty(-1)">−</button>
+                <span id="mQtyVal" class="tabular" style="min-width:30px;text-align:center;font-size:12px;font-weight:800">1</span>
+                <button type="button" class="qty-btn" onclick="stepModalQty(1)">+</button>
+              </div>
+              <div id="mCustomAmtWrap" style="display:none;align-items:center;gap:6px">
+                <span style="font-weight:800;color:var(--gold)">$</span>
+                <input id="mCustomAmtInput" type="number" min="1" step="0.01" value="50.00" class="field tabular" style="width:96px;font-weight:800;font-size:15px" oninput="updateModalCustomAmount(this.value)" />
+              </div>
+              <div id="mFixedAmtWrap" style="text-align:right">
+                <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">Total Due</div>
+                <div id="mTotalText" class="tabular" style="font-size:20px;font-weight:800;color:var(--gold);line-height:1.1">50.00 USDT</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1. Wallet Choice -->
+          <div>
+            <span class="label-xs" style="text-transform:uppercase;letter-spacing:0.06em">1. Choose Your Payment App</span>
+            <div class="wallet-cards">
+              <button id="mBtnBinance" type="button" class="wallet-choice active-binance" onclick="setModalWallet('binance')">
+                <svg width="34" height="34" viewBox="0 0 32 32" fill="none" style="flex-shrink:0"><rect width="32" height="32" rx="8" fill="#F3BA2F" fill-opacity="0.16"/><path d="M16 6.5L19.6 10.1L12.7 17L9.1 13.4L16 6.5ZM16 12.6L19.4 16L16 19.4L12.6 16L16 12.6ZM22.9 13.4L26.5 17L22.9 20.6L19.3 17L22.9 13.4ZM9.1 17L12.7 20.6L16 23.9L19.3 20.6L22.9 24.2L16 31.1L9.1 24.2L5.5 20.6L9.1 17Z" transform="translate(0 -2.4) scale(1 0.94)" fill="#F3BA2F"/><path d="M5.5 16L8.3 13.2L11.1 16L8.3 18.8L5.5 16Z" fill="#F3BA2F"/></svg>
+                <div>
+                  <div style="font-size:13px;font-weight:800">Binance</div>
+                  <div style="font-size:11px;color:var(--muted)">Crypto Withdraw · USDT</div>
+                </div>
+              </button>
+              <button id="mBtnTrust" type="button" class="wallet-choice" onclick="setModalWallet('trust_wallet')">
+                <svg width="34" height="34" viewBox="0 0 32 32" fill="none" style="flex-shrink:0"><rect width="32" height="32" rx="8" fill="#3375BB" fill-opacity="0.24"/><path d="M16 6.2C19.5 8.9 23.2 9.1 24.7 9.1C24.5 18.8 21.8 22.9 16 26.2C10.2 22.9 7.5 18.8 7.3 9.1C8.8 9.1 12.5 8.9 16 6.2Z" stroke="#48FF91" stroke-width="2.2" stroke-linejoin="round" fill="#0500FF" fill-opacity="0.55"/><path d="M16 8.2C18.7 10.2 21.5 10.6 22.8 10.7C22.6 17.8 20.6 21.1 16 23.9V8.2Z" fill="#48FF91" fill-opacity="0.85"/></svg>
+                <div>
+                  <div style="font-size:13px;font-weight:800">Trust Wallet</div>
+                  <div style="font-size:11px;color:var(--muted)">Direct Send · QR / Link</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Network & Token -->
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;flex-wrap:wrap;gap:6px">
+              <span style="font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)">2. Select Network &amp; Asset</span>
+              <span id="mNetMeta" style="color:var(--muted)">Fee: <strong style="color:#fff">~$0.01</strong> · ~30 sec</span>
+            </div>
+            <div id="mNetPills" class="net-pills"></div>
+            <div id="mTokenPills" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:2px"></div>
+          </div>
+
+          <!-- 3. QR Code & Wallet Address -->
+          <div class="qr-panel">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div class="qr-box" title="Scan to pay 0x594e3327717efECB8A96E747fC714bCAE4D71Dc5">
+                <!-- Spec-compliant offline QR code SVG for 0x594e3327717efECB8A96E747fC714bCAE4D71Dc5 -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#0b0c10" d="M2 2.5h7m1 0h1m2 0h1m1 0h1m2 0h1m5 0h7M2 3.5h1m5 0h1m1 0h1m1 0h2m8 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h2m3 0h3m2 0h3m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h4m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h1m1 0h2m3 0h2m1 0h2m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 9.5h2m1 0h2m2 0h1m1 0h1m1 0h1M2 10.5h1m2 0h6m1 0h1m1 0h4m2 0h2m1 0h1m2 0h1m1 0h3M2 11.5h3m1 0h2m3 0h1m1 0h1m2 0h3m2 0h4m4 0h1M4 12.5h3m1 0h1m3 0h3m2 0h4m2 0h7M3 13.5h3m1 0h1m3 0h1m7 0h3m1 0h4m2 0h2M2 14.5h1m5 0h1m2 0h4m2 0h2m3 0h1m1 0h3m3 0h1M3 15.5h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h3M2 16.5h1m2 0h2m1 0h5m4 0h1m1 0h1m2 0h2m1 0h3m1 0h2M6 17.5h2m2 0h2m1 0h2m3 0h1m1 0h1m1 0h4m1 0h2m1 0h1M2 18.5h3m2 0h2m1 0h3m2 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2M2 19.5h1m2 0h1m4 0h1m1 0h1m1 0h1m1 0h1m2 0h3m2 0h1m2 0h1m1 0h1M2 20.5h2m1 0h9m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1M2 21.5h4m4 0h1m3 0h2m1 0h1m8 0h3M2 22.5h5m1 0h1m2 0h1m3 0h1m1 0h4m1 0h5m2 0h2M10 23.5h7m5 0h1m3 0h1m1 0h2M2 24.5h7m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h2M2 25.5h1m5 0h1m1 0h1m1 0h4m1 0h3m2 0h1m3 0h1M2 26.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m1 0h1m1 0h5m1 0h1m1 0h1M2 27.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h3m2 0h2m3 0h1M2 28.5h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h2m1 0h2m2 0h2m3 0h2M2 29.5h1m5 0h1m3 0h2m1 0h1m7 0h2m1 0h3m1 0h1M2 30.5h7m1 0h1m1 0h1m4 0h2m1 0h1m2 0h2m3 0h1"/></svg>
+              </div>
+              <span id="mQrCaption" style="font-size:10px;color:var(--muted);font-weight:700">Scan in Binance App</span>
+            </div>
+
+            <div style="flex:1;min-width:0;width:100%;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px">
+                <span style="font-weight:800;color:#e5e7eb;text-transform:uppercase;letter-spacing:0.04em" id="mAddrHeading">Official EVM Wallet (Polygon PoS)</span>
+                <a id="mExplorerLink" href="https://polygonscan.com/address/0x594e3327717efECB8A96E747fC714bCAE4D71Dc5" target="_blank" rel="noopener noreferrer" style="color:var(--muted);font-weight:700">Polygonscan ↗</a>
+              </div>
+
+              <div class="addr-box" style="font-size:12.5px">
+                <span class="addr-hi">0x594e</span>3327717efECB8A96E747fC714bCAE4D7<span class="addr-hi">1Dc5</span>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <button id="mCopyAddrBtn" type="button" class="btn btn-gold btn-rect" style="flex:1;min-width:170px;padding:10px 14px" onclick="copyWalletAddress('mCopyAddrBtn')">
+                  📋 Copy Wallet Address
+                </button>
+                <button id="mCopyAmtBtn" type="button" class="btn btn-ghost btn-rect" style="padding:10px 12px" onclick="copyModalAmount()">
+                  Copy 50.00
+                </button>
+                <a id="mTrustLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-trust btn-rect" style="padding:10px 12px;display:none">
+                  Open Trust Wallet ↗
+                </a>
+              </div>
+
+              <div id="mWarnBox" class="warn-box"></div>
+            </div>
+          </div>
+
+          <!-- 4. Instructions -->
+          <div style="background:#0e1017;border:1px solid #242838;border-radius:16px;padding:15px">
+            <div id="mStepsTitle" style="font-size:12.5px;font-weight:800;color:#fff;margin-bottom:10px">Step-by-step instructions</div>
+            <ol id="mStepsList" class="steps-list"></ol>
+          </div>
+
+          <!-- 5. Local Confirmation Form -->
+          <form onsubmit="submitLocalPayment(event)" style="background:#0e1017;border:1px solid rgba(0,200,83,0.3);border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:12px">
+            <div style="font-size:12px;font-weight:800;color:var(--emerald)">3. Confirm After Sending (Generates Instant Local Receipt)</div>
+            <div class="form-grid-2">
+              <div>
+                <label class="label-xs" for="mDeliveryInput">Your Email / In-Game ID / Discord</label>
+                <input id="mDeliveryInput" type="text" class="field" style="width:100%" placeholder="e.g. gamer@email.com or RSN / RiotID" required />
+              </div>
+              <div>
+                <label class="label-xs" for="mTxInput">Transaction Hash / TxID (optional)</label>
+                <input id="mTxInput" type="text" class="field mono" style="width:100%;font-size:12px" placeholder="0x... (paste after transfer)" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-emerald btn-rect" style="width:100%">
+              ✓ I've Sent Payment · Save Receipt
+            </button>
+          </form>
+        </div>
+
+        <!-- View 2: Confirmed Receipt -->
+        <div id="payStepDone" style="display:none;flex-direction:column;gap:16px;text-align:center;padding:8px 0">
+          <div style="width:62px;height:62px;margin:0 auto;border-radius:18px;background:rgba(0,200,83,0.16);border:1px solid rgba(0,200,83,0.4);color:var(--emerald);font-size:30px;display:flex;align-items:center;justify-content:center">✓</div>
+          <div>
+            <h3 style="font-size:20px;font-weight:800;color:#fff">Payment Receipt Saved!</h3>
+            <p style="font-size:13px;color:var(--muted);margin-top:4px">Saved in your browser (localStorage). Share your receipt summary with seller support to speed up delivery verification.</p>
+          </div>
+          <div id="doneReceiptBox" class="receipt-box" style="text-align:left"></div>
+          <div class="form-grid-2">
+            <button class="btn btn-gold btn-rect" onclick="copyLastReceipt()">📋 Copy Receipt Summary</button>
+            <a id="doneExplorerLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-rect">Verify On-Chain ↗</a>
+          </div>
+          <button class="btn btn-ghost" onclick="closePayModal()">Done · Return to Marketplace</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED RECEIPTS MODAL -->
+  <div id="receiptsBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeReceiptsModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Saved Crypto Receipts">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:16px;font-weight:800">My Payment Receipts</div>
+          <div style="font-size:11px;color:var(--muted)">Stored locally in your browser · No server or database required</div>
+        </div>
+        <button class="close-btn" onclick="closeReceiptsModal()">×</button>
+      </div>
+      <div id="receiptsBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- SELL OFFER MODAL (LOCALSTORAGE) -->
+  <div id="sellBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeSellModal()">
+    <div class="modal" style="max-width:560px" role="dialog" aria-modal="true" aria-label="Publish Listing">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:16px;font-weight:800">Post a Listing (Client-Side)</div>
+          <div style="font-size:11px;color:var(--muted)">Added instantly to this marketplace &amp; paid to 0x594e…1Dc5</div>
+        </div>
+        <button class="close-btn" onclick="closeSellModal()">×</button>
+      </div>
+      <form class="modal-body" onsubmit="createLocalListing(event)">
+        <div class="form-grid-2">
+          <div>
+            <label class="label-xs">Game</label>
+            <select id="sGame" class="field" style="width:100%"></select>
+          </div>
+          <div>
+            <label class="label-xs">Category</label>
+            <select id="sCat" class="field" style="width:100%">
+              <option value="currency">Currency</option>
+              <option value="accounts" selected>Accounts</option>
+              <option value="topups">Top Ups</option>
+              <option value="items">Items</option>
+              <option value="boosting">Boosting</option>
+              <option value="giftcards">Gift Cards</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="label-xs">Offer Title</label>
+          <input id="sTitle" class="field" style="width:100%" required minlength="6" placeholder="e.g. [NA] Immortal 2 · 92 Skins · Full Email Access" />
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="label-xs">Price (USD / USDT)</label>
+            <input id="sPrice" type="number" step="any" min="0.01" class="field tabular" style="width:100%" required placeholder="49.99" />
+          </div>
+          <div>
+            <label class="label-xs">Unit Label</label>
+            <input id="sUnit" class="field" style="width:100%" required value="Account" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="label-xs">Server / Region</label>
+            <input id="sServer" class="field" style="width:100%" required value="Global" />
+          </div>
+          <div>
+            <label class="label-xs">Delivery Speed</label>
+            <select id="sDelivery" class="field" style="width:100%">
+              <option value="instant">⚡ Instant Auto-Delivery</option>
+              <option value="manual">⏱ Fast Manual (~10 min)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="label-xs">Seller Name</label>
+          <input id="sSeller" class="field" style="width:100%" required value="EldoraOfficial" />
+        </div>
+        <button type="submit" class="btn btn-gold btn-rect" style="width:100%">Publish Offer Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // OFFICIAL RECEIVING WALLET ADDRESS (EVM — Polygon, BSC, Arbitrum, Base, ETH)
+    // =========================================================================
+    const WALLET_ADDRESS = "0x594e3327717efECB8A96E747fC714bCAE4D71Dc5";
+
+    const NETWORKS = [
+      {
+        id: "polygon",
+        name: "Polygon PoS",
+        shortName: "Polygon",
+        standard: "Polygon (EVM)",
+        chainId: 137,
+        binanceName: "MATIC / Polygon PoS",
+        trustCoinId: 966,
+        recommended: true,
+        fee: "~$0.01",
+        speed: "~30 sec",
+        color: "#a855f7",
+        explorerName: "Polygonscan",
+        explorerAddr: "https://polygonscan.com/address/" + WALLET_ADDRESS,
+        explorerTx: "https://polygonscan.com/tx/",
+        tokens: ["USDT", "USDC", "POL"],
+        defaultToken: "USDT",
+        contracts: {
+          USDT: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+          USDC: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359"
+        }
+      },
+      {
+        id: "bsc",
+        name: "BNB Smart Chain",
+        shortName: "BSC (BEP-20)",
+        standard: "BEP-20",
+        chainId: 56,
+        binanceName: "BSC (BNB Smart Chain · BEP20)",
+        trustCoinId: 20000714,
+        fee: "~$0.08",
+        speed: "~15 sec",
+        color: "#f3ba2f",
+        explorerName: "BscScan",
+        explorerAddr: "https://bscscan.com/address/" + WALLET_ADDRESS,
+        explorerTx: "https://bscscan.com/tx/",
+        tokens: ["USDT", "USDC", "BNB"],
+        defaultToken: "USDT",
+        contracts: {
+          USDT: "0x55d398326f99059fF775485246999027B3197955",
+          USDC: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d"
+        }
+      },
+      {
+        id: "arbitrum",
+        name: "Arbitrum One",
+        shortName: "Arbitrum",
+        standard: "Arbitrum (EVM)",
+        chainId: 42161,
+        binanceName: "ARBITRUM (Arbitrum One)",
+        trustCoinId: 10042221,
+        fee: "~$0.05",
+        speed: "~15 sec",
+        color: "#38bdf8",
+        explorerName: "Arbiscan",
+        explorerAddr: "https://arbiscan.io/address/" + WALLET_ADDRESS,
+        explorerTx: "https://arbiscan.io/tx/",
+        tokens: ["USDT", "USDC", "ETH"],
+        defaultToken: "USDT",
+        contracts: {
+          USDT: "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+          USDC: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831"
+        }
+      },
+      {
+        id: "base",
+        name: "Base",
+        shortName: "Base",
+        standard: "Base (EVM)",
+        chainId: 8453,
+        binanceName: "BASE",
+        trustCoinId: 8453,
+        fee: "~$0.01",
+        speed: "~15 sec",
+        color: "#3b82f6",
+        explorerName: "BaseScan",
+        explorerAddr: "https://basescan.org/address/" + WALLET_ADDRESS,
+        explorerTx: "https://basescan.org/tx/",
+        tokens: ["USDC", "ETH"],
+        defaultToken: "USDC",
+        contracts: {
+          USDC: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+        }
+      },
+      {
+        id: "ethereum",
+        name: "Ethereum",
+        shortName: "Ethereum (ERC-20)",
+        standard: "ERC-20",
+        chainId: 1,
+        binanceName: "ETH (Ethereum · ERC20)",
+        trustCoinId: 60,
+        fee: "$2–$6",
+        speed: "~2 min",
+        color: "#818cf8",
+        explorerName: "Etherscan",
+        explorerAddr: "https://etherscan.io/address/" + WALLET_ADDRESS,
+        explorerTx: "https://etherscan.io/tx/",
+        tokens: ["USDT", "USDC", "ETH"],
+        defaultToken: "USDT",
+        contracts: {
+          USDT: "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          USDC: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+      }
+    ];
+
+    const CURRENCIES = {
+      USD: { sym: "$", rate: 1 },
+      EUR: { sym: "€", rate: 0.92 },
+      GBP: { sym: "£", rate: 0.79 }
+    };
+
+    const CATEGORIES = [
+      { id: "all", label: "All Offers" },
+      { id: "currency", label: "🪙 Currency" },
+      { id: "accounts", label: "🛡 Accounts" },
+      { id: "topups", label: "⚡ Top Ups" },
+      { id: "items", label: "⚔ Items" },
+      { id: "boosting", label: "🏆 Boosting" },
+      { id: "giftcards", label: "🎁 Gift Cards" }
+    ];
+
+    const GAMES = [
+      { id: "osrs", name: "Old School RuneScape", short: "OSRS", tag: "Hand-farmed GP, maxed mains & TBows", hot: true, color: "#f59e0b", grad: "linear-gradient(135deg,#3d2605 0%,#14161f 55%,#0e2a38 100%)" },
+      { id: "valorant", name: "Valorant", short: "Valorant", tag: "Radiant & Immortal accounts, VP & boosts", hot: true, color: "#f43f5e", grad: "linear-gradient(135deg,#3f0d1c 0%,#14161f 58%,#332406 100%)" },
+      { id: "roblox", name: "Roblox", short: "Roblox", tag: "Tax-covered Robux, Blox Fruits & pets", hot: true, color: "#a855f7", grad: "linear-gradient(135deg,#2e104d 0%,#14161f 58%,#332406 100%)" },
+      { id: "fortnite", name: "Fortnite", short: "Fortnite", tag: "OG Black Knight accounts & V-Bucks", hot: true, color: "#38bdf8", grad: "linear-gradient(135deg,#0c2c4a 0%,#1d1140 55%,#3a2906 100%)" },
+      { id: "gta5", name: "Grand Theft Auto V", short: "GTA 5", tag: "Billionaire modded accounts & cash", hot: false, color: "#22c55e", grad: "linear-gradient(135deg,#0b2f1c 0%,#14161f 58%,#3a1b08 100%)" },
+      { id: "wow", name: "World of Warcraft", short: "WoW", tag: "Retail & Classic gold, Mythic+ carries", hot: true, color: "#eab308", grad: "linear-gradient(135deg,#362a06 0%,#14161f 58%,#0d1f3a 100%)" },
+      { id: "lol", name: "League of Legends", short: "LoL", tag: "Handleveled Lv30 smurfs & RP codes", hot: false, color: "#06b6d4", grad: "linear-gradient(135deg,#082f3c 0%,#14161f 58%,#2b1d07 100%)" },
+      { id: "cs2", name: "Counter-Strike 2", short: "CS2", tag: "Low-float Doppler knives & Prime", hot: true, color: "#f97316", grad: "linear-gradient(135deg,#3a1c06 0%,#14161f 58%,#0c2038 100%)" },
+      { id: "genshin", name: "Genshin Impact", short: "Genshin", tag: "C6R5 whale accounts & UID Crystals", hot: true, color: "#14b8a6", grad: "linear-gradient(135deg,#08332f 0%,#14161f 58%,#2f2409 100%)" }
+    ];
+
+    const DEFAULT_OFFERS = [
+      { id: "o-1", game: "osrs", cat: "currency", title: "OSRS Gold · 100% Hand-Farmed · Safe Face-to-Face Trade", price: 0.19, oldPrice: 0.23, unit: "1M GP", stock: 4500, minQty: 20, instant: true, eta: 3, server: "Main Game", warranty: 14, specs: ["Face-to-Face", "Grand Exchange", "Zero Bots"], seller: "GoldVaultGG", sColor: "#ffc20a", online: true, rating: 99.8, orders: 14820 },
+      { id: "o-2", game: "valorant", cat: "accounts", title: "[NA] Immortal 3 · 142 Skins · Champions 2021 + Kuronami", price: 164.99, oldPrice: 219.00, unit: "Account", stock: 1, minQty: 1, instant: true, eta: 1, server: "NA", warranty: 30, specs: ["Immortal 3", "142 Skins", "Full Email"], seller: "ValorantKings", sColor: "#f43f5e", online: true, rating: 99.4, orders: 6390 },
+      { id: "o-3", game: "roblox", cat: "currency", title: "1,000 Robux · 30% Tax Covered · Fast Gamepass", price: 4.65, oldPrice: 9.99, unit: "1K Robux", stock: 850, minQty: 1, instant: true, eta: 5, server: "Global", warranty: 14, specs: ["30% Covered", "Gamepass", "Clean DevEx"], seller: "BloxHaven", sColor: "#a855f7", online: true, rating: 99.1, orders: 9245 },
+      { id: "o-4", game: "fortnite", cat: "accounts", title: "[OG STACKED] Black Knight + Travis Scott · 245 Skins", price: 194.00, oldPrice: 249.00, unit: "Account", stock: 1, minQty: 1, instant: true, eta: 2, server: "Global", warranty: 30, specs: ["245 Skins", "Black Knight", "PSN/Xbox/PC"], seller: "StarlightVault", sColor: "#14b8a6", online: true, rating: 99.7, orders: 5288 },
+      { id: "o-5", game: "valorant", cat: "topups", title: "Valorant Points (5,350 VP) · Global / NA Official PIN", price: 41.50, oldPrice: 49.99, unit: "5,350 VP", stock: 110, minQty: 1, instant: true, eta: 2, server: "NA", warranty: 14, specs: ["Riot PIN", "No Login", "+350 Bonus"], seller: "ValorantKings", sColor: "#f43f5e", online: true, rating: 99.4, orders: 6390 },
+      { id: "o-6", game: "roblox", cat: "items", title: "[Blox Fruits] Permanent Dragon Fruit + Kitsune Gift", price: 29.99, oldPrice: 49.99, unit: "Bundle", stock: 28, minQty: 1, instant: true, eta: 4, server: "Global", warranty: 14, specs: ["Blox Fruits", "Permanent", "Username Only"], seller: "BloxHaven", sColor: "#a855f7", online: true, rating: 99.1, orders: 9245 },
+      { id: "o-7", game: "gta5", cat: "accounts", title: "[PS5 Enhanced] $1.5 Billion Cash + Deluxos · RP Lv 250", price: 34.99, oldPrice: 49.99, unit: "Account", stock: 14, minQty: 1, instant: true, eta: 2, server: "Enhanced", warranty: 30, specs: ["$1.5 Billion", "RP 250", "20 Outfits"], seller: "SkinForgeEU", sColor: "#f97316", online: false, rating: 98.9, orders: 4105 },
+      { id: "o-8", game: "genshin", cat: "topups", title: "6,480 + 1,600 Genesis Crystals · Instant UID Top-Up", price: 76.99, oldPrice: 99.99, unit: "8,080 Pack", stock: 250, minQty: 1, instant: true, eta: 3, server: "America", warranty: 14, specs: ["UID Only", "No Password", "2× Eligible"], seller: "StarlightVault", sColor: "#14b8a6", online: true, rating: 99.7, orders: 5288 },
+      { id: "o-9", game: "osrs", cat: "items", title: "Twisted Bow (TBow) · Direct In-Game Item Trade", price: 289.99, oldPrice: 325.00, unit: "Item", stock: 4, minQty: 1, instant: true, eta: 5, server: "Main Game", warranty: 14, specs: ["Mega-Rare", "Direct Trade", "W302 GE"], seller: "GoldVaultGG", sColor: "#ffc20a", online: true, rating: 99.8, orders: 14820 },
+      { id: "o-10", game: "wow", cat: "currency", title: "WoW The War Within Gold · US Servers · Guild Bank", price: 4.15, oldPrice: 5.10, unit: "100K Gold", stock: 420, minQty: 1, instant: true, eta: 6, server: "US-Horde", warranty: 14, specs: ["All US Realms", "Guild Bank", "Clean Farm"], seller: "GoldVaultGG", sColor: "#ffc20a", online: true, rating: 99.8, orders: 14820 },
+      { id: "o-11", game: "cs2", cat: "items", title: "★ Butterfly Knife | Gamma Doppler (FN · 0.008 Float)", price: 1849.00, oldPrice: 2090.00, unit: "Knife", stock: 1, minQty: 1, instant: false, eta: 10, server: "Global", warranty: 14, specs: ["Factory New", "0.008 Float", "Phase 2"], seller: "SkinForgeEU", sColor: "#f97316", online: false, rating: 98.9, orders: 4105 },
+      { id: "o-12", game: "fortnite", cat: "topups", title: "13,500 V-Bucks Official Digital Card · Instant PIN", price: 61.99, oldPrice: 89.99, unit: "13.5K Card", stock: 75, minQty: 1, instant: true, eta: 3, server: "Global", warranty: 14, specs: ["31% Off", "Cross-Platform", "Official PIN"], seller: "StarlightVault", sColor: "#14b8a6", online: true, rating: 99.7, orders: 5288 },
+      { id: "o-13", game: "lol", cat: "accounts", title: "[EUW] Lv30 Handleveled Unranked Smurf · 55K BE", price: 11.99, oldPrice: 16.99, unit: "Account", stock: 68, minQty: 1, instant: true, eta: 1, server: "EUW", warranty: 30, specs: ["Handleveled", "55,000 BE", "Unverified"], seller: "ValorantKings", sColor: "#f43f5e", online: true, rating: 99.4, orders: 6390 },
+      { id: "o-14", game: "valorant", cat: "boosting", title: "Radiant Pro Rank Boost · Solo / Duo · Any Division", price: 14.50, oldPrice: 19.00, unit: "1 Division", stock: 99, minQty: 1, instant: false, eta: 15, server: "NA", warranty: 14, specs: ["Top 200 Pro", "Solo / Duo", "Offline Mode"], seller: "ApexCarryPro", sColor: "#00c853", online: true, rating: 99.6, orders: 3812 },
+      { id: "o-15", game: "wow", cat: "boosting", title: "Heroic Full Raid Clear (8/8 VIP Armor Stack) · Hourly", price: 27.99, oldPrice: 39.00, unit: "Full Clear", stock: 50, minQty: 1, instant: false, eta: 25, server: "US-Alliance", warranty: 14, specs: ["Self-Play", "Every Hour", "VIP Loot"], seller: "ApexCarryPro", sColor: "#00c853", online: true, rating: 99.6, orders: 3812 },
+      { id: "o-16", game: "roblox", cat: "giftcards", title: "Roblox $50 Digital Gift Card (4,500+ Robux) · Global", price: 42.95, oldPrice: 50.00, unit: "$50 Card", stock: 130, minQty: 1, instant: true, eta: 1, server: "Global", warranty: 14, specs: ["Global Code", "Bonus Item", "Instant"], seller: "BloxHaven", sColor: "#a855f7", online: true, rating: 99.1, orders: 9245 },
+      { id: "o-17", game: "cs2", cat: "giftcards", title: "Steam Wallet $100 USD Digital Gift Card · Instant", price: 91.50, oldPrice: 100.00, unit: "$100 Card", stock: 55, minQty: 1, instant: true, eta: 1, server: "NA", warranty: 14, specs: ["$100 USD", "Auto Code", "Verified"], seller: "SkinForgeEU", sColor: "#f97316", online: true, rating: 98.9, orders: 4105 },
+      { id: "o-18", game: "genshin", cat: "accounts", title: "[NA] AR 60 Whale · C6R5 Neuvillette + C6 Furina · 42×5★", price: 279.00, oldPrice: 349.00, unit: "Account", stock: 1, minQty: 1, instant: true, eta: 5, server: "America", warranty: 30, specs: ["AR 60", "42 × 5★", "No Deadlinks"], seller: "StarlightVault", sColor: "#14b8a6", online: true, rating: 99.7, orders: 5288 }
+    ];
+
+    const REVIEWS = [
+      { buyer: "Kaelen_GG", color: "#6366f1", game: "OSRS", seller: "GoldVaultGG", text: "Paid with USDT on Polygon straight from Binance — confirmed in 30 seconds and got my 500M GP at W302 Grand Exchange in 2 minutes!", ago: "3h ago" },
+      { buyer: "MiraPlays", color: "#ec4899", game: "Valorant", seller: "ValorantKings", text: "Used Trust Wallet QR scan. Fee was literally $0.01 on Polygon and I received the exact Champions & Kuronami full-access account.", ago: "9h ago" },
+      { buyer: "NovaBuyer", color: "#38bdf8", game: "Roblox", seller: "BloxHaven", text: "Ordered 10K tax-covered Robux using BSC BEP-20 from Binance. Smooth, super cheap, and instant receipt copy!", ago: "1d ago" },
+      { buyer: "ZenithFPS", color: "#22c55e", game: "Fortnite", seller: "StarlightVault", text: "Black Knight + Travis Scott linked cleanly to my PS5. Direct crypto checkout saved me card processing fees.", ago: "2d ago" }
+    ];
+
+    const state = {
+      category: "all",
+      game: "all",
+      q: "",
+      sort: "recommended",
+      instantOnly: false,
+      onlineOnly: false,
+      currency: "USD",
+      calcQty: 10
+    };
+
+    const secState = {
+      provider: "binance",
+      networkId: "polygon"
+    };
+
+    const modalState = {
+      offer: null,
+      qty: 1,
+      customAmount: 50,
+      provider: "binance",
+      networkId: "polygon",
+      token: "USDT",
+      ref: "",
+      lastReceipt: null
+    };
+
+    const CUSTOM_OFFERS_KEY = "eldora_singlefile_listings_v1";
+    const RECEIPTS_KEY = "eldora_crypto_receipts_v1";
+
+    function getAllOffers() {
+      try {
+        const extra = JSON.parse(localStorage.getItem(CUSTOM_OFFERS_KEY) || "[]");
+        return Array.isArray(extra) ? [...extra, ...DEFAULT_OFFERS] : DEFAULT_OFFERS;
+      } catch { return DEFAULT_OFFERS; }
+    }
+
+    function getReceipts() {
+      try {
+        const list = JSON.parse(localStorage.getItem(RECEIPTS_KEY) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch { return []; }
+    }
+
+    function getNet(id) {
+      return NETWORKS.find(n => n.id === id) || NETWORKS[0];
+    }
+
+    function isStable(token) {
+      return token === "USDT" || token === "USDC";
+    }
+
+    function fmtMoney(usd, unitMode) {
+      const cfg = CURRENCIES[state.currency] || CURRENCIES.USD;
+      const val = usd * cfg.rate;
+      if (unitMode && val > 0 && val < 1) return cfg.sym + val.toFixed(3);
+      return cfg.sym + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function buildTrustLink(net, token, amountUsd) {
+      const contract = net.contracts[token];
+      const asset = contract ? `c${net.trustCoinId}_t${contract}` : `c${net.trustCoinId}`;
+      const qs = new URLSearchParams({ asset, address: WALLET_ADDRESS });
+      if (isStable(token) && amountUsd > 0) qs.set("amount", amountUsd.toFixed(2));
+      return "https://link.trustwallet.com/send?" + qs.toString();
+    }
+
+    function getInstructions(provider, net, token, amountUsd) {
+      const amtStr = isStable(token)
+        ? `<strong>${amountUsd.toFixed(2)} ${token}</strong>`
+        : `<strong>$${amountUsd.toFixed(2)} USD worth of ${token}</strong>`;
+      if (provider === "binance") {
+        return [
+          `Open the <strong>Binance</strong> app or web → go to <strong>Wallets → Withdraw</strong> → select <strong>${token}</strong>.`,
+          `Choose <strong>"Send via Crypto Network"</strong> and paste <code class="mono" style="color:var(--gold)">0x594e…1Dc5</code> (or scan the QR code).`,
+          `Select Network: <strong>${net.binanceName}</strong>. Never choose TRC-20 (Tron) or Solana.`,
+          `Enter ${amtStr} (ensure the Receive Amount after Binance's withdrawal fee covers ${amtStr}) and confirm 2FA.`,
+          `Copy your <strong>TxID / Transaction Hash</strong> from Withdrawal History and save your receipt below.`
+        ];
+      }
+      const gasCoin = net.tokens[net.tokens.length - 1];
+      return [
+        `Open <strong>Trust Wallet</strong> → select <strong>${token}</strong> on <strong>${net.name}</strong> (or tap <em>Open Trust Wallet</em> on mobile).`,
+        `Tap <strong>Send</strong> → paste <code class="mono" style="color:var(--gold)">0x594e…1Dc5</code> or scan the QR code above.`,
+        `Double-check the network shows <strong>${net.name} (${net.standard})</strong>.`,
+        `Enter ${amtStr} (keep a tiny amount of <strong>${gasCoin}</strong> for the ${net.fee} gas fee) and tap <strong>Confirm</strong>.`,
+        `Paste your transaction hash (<code class="mono">0x…</code>) below to create your instant payment receipt.`
+      ];
+    }
+
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch { return false; }
+    }
+
+    async function copyWalletAddress(btnId) {
+      const ok = await copyText(WALLET_ADDRESS);
+      if (ok) {
+        toast("Wallet address 0x594e…1Dc5 copied to clipboard!");
+        if (btnId) {
+          const btn = document.getElementById(btnId);
+          if (btn) {
+            const prev = btn.innerHTML;
+            btn.innerHTML = "✓ Copied Address!";
+            btn.classList.remove("btn-gold");
+            btn.classList.add("btn-emerald");
+            setTimeout(() => {
+              btn.innerHTML = prev;
+              btn.classList.remove("btn-emerald");
+              btn.classList.add("btn-gold");
+            }, 2000);
+          }
+        }
+      } else {
+        toast("Please highlight and copy the wallet address manually.", true);
+      }
+    }
+
+    function toast(msg, gold) {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = "toast" + (gold ? " gold" : "");
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+    }
+
+    // =========================================================================
+    // RENDER GAMES & OFFERS
+    // =========================================================================
+    function renderGames() {
+      const offers = getAllOffers();
+      const grid = document.getElementById("gamesGrid");
+      const sel = document.getElementById("filterGame");
+      const sellSel = document.getElementById("sGame");
+
+      grid.innerHTML = GAMES.map(g => {
+        const gOffers = offers.filter(o => o.game === g.id);
+        const minP = gOffers.length ? Math.min(...gOffers.map(o => o.price)) : null;
+        return `
+          <button class="game-card ${state.game === g.id ? "selected" : ""}" onclick="selectGame('${g.id}', true)">
+            <div class="game-banner" style="background:${g.grad}">
+              <div class="game-meta-row">
+                ${g.hot ? '<span class="tag tag-gold">🔥 Hot</span>' : '<span></span>'}
+                <span class="tag tag-dark tabular">${gOffers.length} offer${gOffers.length === 1 ? "" : "s"}</span>
+              </div>
+              <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px">
+                <div style="min-width:0">
+                  <div style="font-size:17px;font-weight:800;color:#fff;line-height:1.15">${esc(g.name)}</div>
+                  <div style="font-size:11.5px;color:#d0d5e0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(g.tag)}</div>
+                </div>
+                ${minP !== null ? `<div style="text-align:right;flex-shrink:0"><div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:800">From</div><div class="tabular" style="font-size:13px;font-weight:800;color:var(--gold)">${fmtMoney(minP, minP < 1)}</div></div>` : ""}
+              </div>
+            </div>
+            <div class="game-body">
+              <span>Pay with <strong style="color:#fff">Binance / Trust</strong></span>
+              <span style="color:var(--gold);font-weight:700">Browse →</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      if (sel.options.length <= 1) {
+        GAMES.forEach(g => {
+          sel.add(new Option(g.name, g.id));
+          sellSel.add(new Option(g.name, g.id));
+        });
+      }
+      sel.value = state.game;
+    }
+
+    function renderCategoryTabs() {
+      const wrap = document.getElementById("categoryTabs");
+      wrap.innerHTML = CATEGORIES.map(c => `
+        <button class="pill ${state.category === c.id ? "active" : ""}" onclick="selectCategory('${c.id}')">${c.label}</button>
+      `).join("");
+
+      document.querySelectorAll("[data-nav-cat]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-nav-cat") === state.category);
+      });
+    }
+
+    function renderOffers() {
+      const all = getAllOffers();
+      const q = state.q.trim().toLowerCase();
+      let list = all.filter(o => {
+        if (state.category !== "all" && o.cat !== state.category) return false;
+        if (state.game !== "all" && o.game !== state.game) return false;
+        if (state.instantOnly && !o.instant) return false;
+        if (state.onlineOnly && !o.online) return false;
+        if (q) {
+          const g = GAMES.find(x => x.id === o.game);
+          const hay = `${o.title} ${o.server} ${o.seller} ${o.cat} ${g ? g.name + " " + g.short : ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === "price_asc") list.sort((a,b) => a.price - b.price);
+      else if (state.sort === "price_desc") list.sort((a,b) => b.price - a.price);
+      else if (state.sort === "fast") list.sort((a,b) => a.eta - b.eta);
+      else if (state.sort === "rating") list.sort((a,b) => b.rating - a.rating || b.orders - a.orders);
+
+      document.getElementById("offerCount").textContent = list.length;
+      document.getElementById("currencyCalc").style.display = state.category === "currency" ? "flex" : "none";
+
+      const gameObj = GAMES.find(g => g.id === state.game);
+      const catObj = CATEGORIES.find(c => c.id === state.category);
+      document.getElementById("offersHeading").textContent =
+        gameObj
+          ? `${gameObj.name} ${state.category === "all" ? "Offers" : catObj.label.replace(/^[^\w]+/,"")}`
+          : state.category === "all"
+            ? "Featured Verified Offers"
+            : `${catObj.label.replace(/^[^\w]+/,"")} Marketplace`;
+
+      const grid = document.getElementById("offersGrid");
+      if (!list.length) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:42px;text-align:center">
+            <div style="font-size:18px;font-weight:800;margin-bottom:6px">No offers match your filters</div>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Try resetting filters or post your own offer.</div>
+            <button class="btn btn-gold btn-rect" onclick="resetFilters()">Reset All Filters</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(o => {
+        const g = GAMES.find(x => x.id === o.game) || GAMES[0];
+        const disc = o.oldPrice && o.oldPrice > o.price ? Math.round(((o.oldPrice - o.price) / o.oldPrice) * 100) : 0;
+        const isCurr = o.cat === "currency";
+        const useQty = isCurr && state.category === "currency" ? Math.max(o.minQty || 1, state.calcQty) : (o.minQty || 1);
+        const showTotal = isCurr && state.category === "currency";
+        const initials = o.seller.slice(0,2).toUpperCase();
+        return `
+          <article class="offer-card">
+            <div class="offer-top" style="background:${g.grad}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <span class="tag tag-dark"><span class="net-dot" style="background:${g.color};width:6px;height:6px"></span> ${esc(g.short)} · ${esc(o.server)}</span>
+                ${disc >= 5 ? `<span class="tag tag-red">-${disc}%</span>` : ""}
+              </div>
+              <div style="display:flex;gap:5px;align-items:center">
+                ${o.instant ? `<span class="tag tag-gold">⚡ Instant</span>` : `<span class="tag tag-dark">⏱ ${o.eta}m</span>`}
+                <span class="tag tag-emerald">🛡 ${o.warranty}d</span>
+              </div>
+            </div>
+            <div class="offer-content">
+              <div class="offer-title" title="${esc(o.title)}">${esc(o.title)}</div>
+              <div class="spec-chips">
+                ${(o.specs || []).slice(0,3).map(sp => `<span class="spec-chip">${esc(sp)}</span>`).join("")}
+              </div>
+              <div class="offer-price-row">
+                <div class="tabular">
+                  <div>
+                    <span class="price-main">${showTotal ? fmtMoney(o.price * useQty) : fmtMoney(o.price, isCurr)}</span>
+                    ${!showTotal && o.oldPrice ? `<span class="price-old">${fmtMoney(o.oldPrice, isCurr)}</span>` : ""}
+                  </div>
+                  <div style="font-size:11px;color:var(--muted)">
+                    ${showTotal ? `for ${useQty} × ${esc(o.unit)}` : `per ${esc(o.unit)} · ${o.stock.toLocaleString()} left`}
+                  </div>
+                </div>
+                <button class="btn btn-gold" style="border-radius:11px;padding:8px 13px" onclick="openOfferPayModal('${esc(o.id)}', ${useQty})">
+                  Buy Now →
+                </button>
+              </div>
+              <div class="offer-seller">
+                <div style="display:flex;align-items:center;gap:7px;min-width:0">
+                  <span class="avatar" style="background:${o.sColor}">${esc(initials)}<span class="dot" style="background:${o.online ? "#00c853" : "#6b7285"}"></span></span>
+                  <span style="font-weight:700;color:#e5e7eb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.seller)}</span>
+                </div>
+                <span class="tabular" style="flex-shrink:0"><strong style="color:var(--emerald)">👍 ${o.rating.toFixed(1)}%</strong> (${o.orders.toLocaleString()})</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderReviews() {
+      document.getElementById("reviewsGrid").innerHTML = REVIEWS.map(r => `
+        <div class="review-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <div class="trust-stars">
+                <span class="star-box">★</span><span class="star-box">★</span><span class="star-box">★</span><span class="star-box">★</span><span class="star-box">★</span>
+              </div>
+              <span style="font-size:11px;color:var(--dim)">${r.ago}</span>
+            </div>
+            <p style="font-size:12.5px;color:#dbe0ea;line-height:1.55">&ldquo;${esc(r.text)}&rdquo;</p>
+          </div>
+          <div style="padding-top:10px;border-top:1px solid #222634;display:flex;justify-content:space-between;align-items:center;font-size:11px">
+            <span style="display:inline-flex;align-items:center;gap:6px">
+              <span class="avatar" style="background:${r.color}">${r.buyer.slice(0,2).toUpperCase()}</span>
+              <strong style="color:#fff">${esc(r.buyer)}</strong>
+            </span>
+            <span style="color:var(--gold);font-weight:700">${esc(r.game)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Filter helpers
+    function selectCategory(cat, scroll) {
+      state.category = cat;
+      renderCategoryTabs();
+      renderOffers();
+      if (scroll) document.getElementById("offers-section").scrollIntoView({ behavior: "smooth" });
+    }
+    function selectGame(gameId, scroll) {
+      state.game = gameId;
+      renderGames();
+      renderOffers();
+      if (scroll) document.getElementById("offers-section").scrollIntoView({ behavior: "smooth" });
+    }
+    function quickFilter(gameId, cat) {
+      state.game = gameId;
+      state.category = cat;
+      renderGames();
+      renderCategoryTabs();
+      renderOffers();
+      document.getElementById("offers-section").scrollIntoView({ behavior: "smooth" });
+    }
+    function syncSearch(val) {
+      state.q = val;
+      document.getElementById("heroSearch").value = val;
+      document.getElementById("filterSearch").value = val;
+      renderOffers();
+    }
+    function toggleFilter(key) {
+      state[key] = !state[key];
+      document.getElementById("toggleInstant").classList.toggle("active", state.instantOnly);
+      document.getElementById("toggleOnline").classList.toggle("active", state.onlineOnly);
+      renderOffers();
+    }
+    function resetFilters() {
+      state.category = "all"; state.game = "all"; state.q = ""; state.sort = "recommended";
+      state.instantOnly = false; state.onlineOnly = false;
+      document.getElementById("heroSearch").value = "";
+      document.getElementById("filterSearch").value = "";
+      document.getElementById("filterSort").value = "recommended";
+      document.getElementById("toggleInstant").classList.remove("active");
+      document.getElementById("toggleOnline").classList.remove("active");
+      renderGames(); renderCategoryTabs(); renderOffers();
+    }
+    function changeCurrency(c) {
+      state.currency = c;
+      renderGames(); renderOffers();
+    }
+    function updateCalcQty(v) {
+      state.calcQty = Math.max(1, parseInt(v, 10) || 1);
+      document.getElementById("calcQtyInput").value = state.calcQty;
+      renderOffers();
+    }
+
+    // =========================================================================
+    // ON-PAGE DIRECT CRYPTO SECTION
+    // =========================================================================
+    function setSectionWallet(p) {
+      secState.provider = p;
+      renderSectionPayment();
+    }
+    function setSectionNetwork(id) {
+      secState.networkId = id;
+      renderSectionPayment();
+    }
+    function setSectionAmount(amt) {
+      document.getElementById("secAmountInput").value = amt;
+      renderSectionPayment();
+    }
+    function renderSectionPayment() {
+      const net = getNet(secState.networkId);
+      const token = net.defaultToken;
+      const amt = Math.max(1, parseFloat(document.getElementById("secAmountInput").value) || 50);
+
+      document.getElementById("secBtnBinance").className = "wallet-choice" + (secState.provider === "binance" ? " active-binance" : "");
+      document.getElementById("secBtnTrust").className = "wallet-choice" + (secState.provider === "trust_wallet" ? " active-trust" : "");
+      document.getElementById("secNetMeta").innerHTML = `Est. Fee: <strong style="color:var(--emerald)">${net.fee}</strong> · ${net.speed}`;
+      document.getElementById("secAddrLabel").textContent = `Receiving Wallet Address (${net.name} · ${token})`;
+      const exp = document.getElementById("secExplorerLink");
+      exp.href = net.explorerAddr;
+      exp.textContent = `View on ${net.explorerName} ↗`;
+
+      document.getElementById("secNetPills").innerHTML = NETWORKS.map(n => `
+        <button class="net-pill ${n.id === net.id ? "active" : ""}" onclick="setSectionNetwork('${n.id}')">
+          <span class="net-dot" style="background:${n.color}"></span>
+          ${n.shortName}
+          ${n.recommended ? '<span style="padding:1px 5px;border-radius:4px;background:rgba(0,200,83,0.2);color:#00c853;font-size:9px;font-weight:800">BEST</span>' : ""}
+        </button>
+      `).join("");
+
+      const pLabel = secState.provider === "binance" ? "Binance" : "Trust Wallet";
+      document.getElementById("secStepsTitle").textContent = `How to pay with ${pLabel} (${token} · ${net.shortName})`;
+      document.getElementById("secStepsList").innerHTML = getInstructions(secState.provider, net, token, amt).slice(0,4)
+        .map((txt, i) => `<li><span class="step-num">${i+1}</span><span>${txt}</span></li>`).join("");
+
+      document.getElementById("secOpenModalBtn").textContent = `Open Checkout Modal & QR Code ($${amt.toFixed(2)}) →`;
+      const tw = document.getElementById("secTrustDeepLink");
+      if (secState.provider === "trust_wallet") {
+        tw.style.display = "inline-flex";
+        tw.href = buildTrustLink(net, token, amt);
+      } else {
+        tw.style.display = "none";
+      }
+    }
+
+    // =========================================================================
+    // CHECKOUT MODAL
+    // =========================================================================
+    function makeRef() {
+      return "ELD-CRYPTO-" + Math.floor(100000 + Math.random() * 899999);
+    }
+
+    function openOfferPayModal(offerId, initQty) {
+      const offer = getAllOffers().find(o => o.id === offerId);
+      if (!offer) return;
+      modalState.offer = offer;
+      modalState.qty = Math.min(offer.stock, Math.max(offer.minQty || 1, initQty || offer.minQty || 1));
+      modalState.provider = secState.provider;
+      modalState.networkId = secState.networkId;
+      modalState.token = getNet(modalState.networkId).defaultToken;
+      modalState.ref = makeRef();
+      document.getElementById("mTxInput").value = "";
+      document.getElementById("payStepForm").style.display = "flex";
+      document.getElementById("payStepDone").style.display = "none";
+      document.getElementById("payModalBackdrop").classList.add("open");
+      renderPayModal();
+    }
+
+    function openDirectPayModal(amount, provider, netId) {
+      modalState.offer = null;
+      modalState.customAmount = Number(amount) > 0 ? Number(amount) : 50;
+      modalState.provider = provider || secState.provider || "binance";
+      modalState.networkId = netId || secState.networkId || "polygon";
+      modalState.token = getNet(modalState.networkId).defaultToken;
+      modalState.ref = makeRef();
+      document.getElementById("mCustomAmtInput").value = modalState.customAmount.toFixed(2);
+      document.getElementById("mTxInput").value = "";
+      document.getElementById("payStepForm").style.display = "flex";
+      document.getElementById("payStepDone").style.display = "none";
+      document.getElementById("payModalBackdrop").classList.add("open");
+      renderPayModal();
+    }
+
+    function closePayModal() {
+      document.getElementById("payModalBackdrop").classList.remove("open");
+    }
+
+    function setModalWallet(p) { modalState.provider = p; renderPayModal(); }
+    function setModalNetwork(id) {
+      modalState.networkId = id;
+      const net = getNet(id);
+      if (!net.tokens.includes(modalState.token)) modalState.token = net.defaultToken;
+      renderPayModal();
+    }
+    function setModalToken(t) { modalState.token = t; renderPayModal(); }
+    function stepModalQty(delta) {
+      if (!modalState.offer) return;
+      const step = (modalState.offer.minQty || 1) >= 20 ? 10 : 1;
+      modalState.qty = Math.min(modalState.offer.stock, Math.max(modalState.offer.minQty || 1, modalState.qty + delta * step));
+      renderPayModal();
+    }
+    function updateModalCustomAmount(v) {
+      const n = parseFloat(v);
+      modalState.customAmount = Number.isFinite(n) && n > 0 ? n : 0;
+      renderPayModal(true);
+    }
+
+    function getModalUsdTotal() {
+      if (modalState.offer) return Math.round(modalState.offer.price * modalState.qty * 100) / 100;
+      return Math.round(modalState.customAmount * 100) / 100;
+    }
+
+    function renderPayModal(skipInputSync) {
+      const net = getNet(modalState.networkId);
+      const token = modalState.token;
+      const total = getModalUsdTotal();
+
+      document.getElementById("mRefLabel").textContent = "REF: " + modalState.ref;
+
+      if (modalState.offer) {
+        const g = GAMES.find(x => x.id === modalState.offer.game);
+        document.getElementById("mItemTitle").textContent = modalState.offer.title;
+        document.getElementById("mItemMeta").textContent = `${g ? g.name : ""} · ${modalState.qty} × ${modalState.offer.unit} · 0% Direct Crypto Fee`;
+        document.getElementById("mQtyWrap").style.display = modalState.offer.stock > 1 ? "inline-flex" : "none";
+        document.getElementById("mQtyVal").textContent = modalState.qty;
+        document.getElementById("mCustomAmtWrap").style.display = "none";
+        document.getElementById("mFixedAmtWrap").style.display = "block";
+        document.getElementById("mTotalText").textContent = isStable(token) ? `${total.toFixed(2)} ${token}` : `$${total.toFixed(2)} (${token})`;
+      } else {
+        document.getElementById("mItemTitle").textContent = "Direct ELDORA.GG Wallet Payment";
+        document.getElementById("mItemMeta").textContent = "Enter any USD / USDT amount · 0% platform fee";
+        document.getElementById("mQtyWrap").style.display = "none";
+        document.getElementById("mCustomAmtWrap").style.display = "inline-flex";
+        document.getElementById("mFixedAmtWrap").style.display = "none";
+        if (!skipInputSync) document.getElementById("mCustomAmtInput").value = total.toFixed(2);
+      }
+
+      document.getElementById("mBtnBinance").className = "wallet-choice" + (modalState.provider === "binance" ? " active-binance" : "");
+      document.getElementById("mBtnTrust").className = "wallet-choice" + (modalState.provider === "trust_wallet" ? " active-trust" : "");
+      document.getElementById("mNetMeta").innerHTML = `Fee: <strong style="color:var(--emerald)">${net.fee}</strong> · ${net.speed}`;
+
+      document.getElementById("mNetPills").innerHTML = NETWORKS.map(n => `
+        <button type="button" class="net-pill ${n.id === net.id ? "active" : ""}" onclick="setModalNetwork('${n.id}')">
+          <span class="net-dot" style="background:${n.color}"></span>
+          ${n.shortName}
+          ${n.recommended ? '<span style="padding:1px 5px;border-radius:4px;background:rgba(0,200,83,0.2);color:#00c853;font-size:9px;font-weight:800">BEST</span>' : ""}
+        </button>
+      `).join("");
+
+      document.getElementById("mTokenPills").innerHTML =
+        `<span style="font-size:11px;color:var(--dim);font-weight:700">Asset:</span>` +
+        net.tokens.map(t => `<button type="button" class="token-pill ${t === token ? "active" : ""}" onclick="setModalToken('${t}')">${t}${t==="USDT" ? " (Tether)" : ""}</button>`).join("");
+
+      document.getElementById("mQrCaption").textContent = modalState.provider === "binance" ? "Scan in Binance App" : "Scan in Trust Wallet";
+      document.getElementById("mAddrHeading").textContent = `Official EVM Wallet (${net.name})`;
+      const exp = document.getElementById("mExplorerLink");
+      exp.href = net.explorerAddr;
+      exp.textContent = net.explorerName + " ↗";
+
+      const amtBtn = document.getElementById("mCopyAmtBtn");
+      amtBtn.style.display = isStable(token) ? "inline-flex" : "none";
+      amtBtn.textContent = `Copy ${total.toFixed(2)} ${token}`;
+
+      const tw = document.getElementById("mTrustLink");
+      if (modalState.provider === "trust_wallet") {
+        tw.style.display = "inline-flex";
+        tw.href = buildTrustLink(net, token, total);
+      } else {
+        tw.style.display = "none";
+      }
+
+      document.getElementById("mWarnBox").innerHTML =
+        `⚠️ Send <strong>${token}</strong> ONLY on <strong>${net.name} (${net.standard})</strong> (Chain ID ${net.chainId}). Do NOT send via TRC-20, Solana, or Bitcoin.`;
+
+      const pName = modalState.provider === "binance" ? "Binance" : "Trust Wallet";
+      document.getElementById("mStepsTitle").textContent = `How to pay with ${pName} (${token} · ${net.shortName})`;
+      document.getElementById("mStepsList").innerHTML = getInstructions(modalState.provider, net, token, total)
+        .map((txt, i) => `<li><span class="step-num">${i+1}</span><span>${txt}</span></li>`).join("");
+    }
+
+    async function copyModalAmount() {
+      const amt = getModalUsdTotal().toFixed(2);
+      if (await copyText(amt)) toast(`Copied exact amount: ${amt} ${modalState.token}`);
+    }
+
+    function submitLocalPayment(e) {
+      e.preventDefault();
+      const total = getModalUsdTotal();
+      if (total <= 0) { toast("Please enter a valid payment amount.", true); return; }
+      const net = getNet(modalState.networkId);
+      const delivery = document.getElementById("mDeliveryInput").value.trim();
+      const txHash = document.getElementById("mTxInput").value.trim();
+      const receipt = {
+        reference: modalState.ref,
+        itemTitle: modalState.offer ? modalState.offer.title : "Direct ELDORA.GG Wallet Payment",
+        quantity: modalState.offer ? modalState.qty : 1,
+        unitLabel: modalState.offer ? modalState.offer.unit : "Payment",
+        amountUsd: total,
+        walletProvider: modalState.provider,
+        networkId: net.id,
+        networkName: net.name,
+        token: modalState.token,
+        destinationAddress: WALLET_ADDRESS,
+        deliveryTarget: delivery,
+        txHash,
+        createdAt: new Date().toISOString()
+      };
+      const all = [receipt, ...getReceipts()].slice(0, 30);
+      try { localStorage.setItem(RECEIPTS_KEY, JSON.stringify(all)); } catch {}
+      modalState.lastReceipt = receipt;
+      updateReceiptBadge();
+
+      document.getElementById("doneReceiptBox").innerHTML = `
+        <div class="receipt-row"><span style="color:var(--muted)">Reference</span><span class="mono" style="color:var(--gold);font-weight:800">${esc(receipt.reference)}</span></div>
+        <div class="receipt-row"><span style="color:var(--muted)">Item</span><strong style="text-align:right">${esc(receipt.itemTitle)}</strong></div>
+        <div class="receipt-row"><span style="color:var(--muted)">Amount</span><strong class="tabular">${isStable(receipt.token) ? receipt.amountUsd.toFixed(2)+" "+receipt.token : "$"+receipt.amountUsd.toFixed(2)+" ("+receipt.token+")"}</strong></div>
+        <div class="receipt-row"><span style="color:var(--muted)">App &amp; Network</span><span>${receipt.walletProvider === "binance" ? "Binance" : "Trust Wallet"} · ${esc(receipt.networkName)}</span></div>
+        <div class="receipt-row"><span style="color:var(--muted)">Paid To</span><span class="mono" style="font-size:11px;word-break:break-all;text-align:right">${WALLET_ADDRESS}</span></div>
+        <div class="receipt-row"><span style="color:var(--muted)">Delivery Target</span><span>${esc(receipt.deliveryTarget)}</span></div>
+        ${receipt.txHash ? `<div class="receipt-row"><span style="color:var(--muted)">TxHash</span><span class="mono" style="color:var(--emerald);font-size:11px;word-break:break-all;text-align:right">${esc(receipt.txHash)}</span></div>` : ""}
+      `;
+      document.getElementById("doneExplorerLink").href =
+        receipt.txHash.startsWith("0x") ? net.explorerTx + receipt.txHash : net.explorerAddr;
+
+      document.getElementById("payStepForm").style.display = "none";
+      document.getElementById("payStepDone").style.display = "flex";
+      toast(`Receipt ${receipt.reference} saved locally!`);
+    }
+
+    function formatReceiptText(r) {
+      return [
+        "ELDORA.GG DIRECT CRYPTO PAYMENT RECEIPT",
+        `Reference: ${r.reference}`,
+        `Item: ${r.itemTitle} (${r.quantity} × ${r.unitLabel || "unit"})`,
+        `Amount: ${isStable(r.token) ? r.amountUsd.toFixed(2)+" "+r.token : "$"+r.amountUsd.toFixed(2)+" ("+r.token+")"}`,
+        `Wallet App: ${r.walletProvider === "binance" ? "Binance" : "Trust Wallet"}`,
+        `Network: ${r.networkName}`,
+        `Paid To: ${r.destinationAddress}`,
+        `Delivery To: ${r.deliveryTarget}`,
+        `TxHash: ${r.txHash || "Pending / Not attached"}`,
+        `Date: ${new Date(r.createdAt).toLocaleString()}`
+      ].join("\n");
+    }
+
+    async function copyLastReceipt() {
+      if (!modalState.lastReceipt) return;
+      if (await copyText(formatReceiptText(modalState.lastReceipt))) {
+        toast("Receipt summary copied! Send it to seller support.");
+      }
+    }
+
+    // =========================================================================
+    // RECEIPTS HISTORY & LOCAL SELL MODAL
+    // =========================================================================
+    function updateReceiptBadge() {
+      const count = getReceipts().length;
+      const badge = document.getElementById("receiptBadge");
+      badge.textContent = count;
+      badge.style.display = count > 0 ? "inline-flex" : "none";
+    }
+
+    function openReceiptsModal() {
+      const list = getReceipts();
+      const body = document.getElementById("receiptsBody");
+      if (!list.length) {
+        body.innerHTML = `<div style="text-align:center;padding:34px 12px;color:var(--muted)">
+          <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:6px">No saved payment receipts yet</div>
+          <p style="font-size:12.5px;margin-bottom:16px">After sending USDT via Binance or Trust Wallet, your receipts appear here automatically.</p>
+          <button class="btn btn-gold btn-rect" onclick="closeReceiptsModal(); openDirectPayModal()">Make Direct Crypto Payment</button>
+        </div>`;
+      } else {
+        body.innerHTML = list.map((r, idx) => `
+          <div class="receipt-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="mono" style="color:var(--gold);font-weight:800">${esc(r.reference)}</span>
+              <span class="tag tag-emerald">Saved · Pending Check</span>
+            </div>
+            <div style="font-weight:700;color:#fff">${esc(r.itemTitle)}</div>
+            <div style="color:var(--muted);font-size:11px">
+              <strong style="color:#fff">${r.amountUsd.toFixed(2)} ${isStable(r.token) ? r.token : "USD ("+r.token+")"}</strong>
+              · ${esc(r.networkName)} · ${r.walletProvider === "binance" ? "Binance" : "Trust Wallet"}
+              · ${new Date(r.createdAt).toLocaleString()}
+            </div>
+            <div style="font-size:11px;color:var(--muted)">Delivery: <span style="color:#e5e7eb">${esc(r.deliveryTarget)}</span></div>
+            ${r.txHash ? `<div class="mono" style="font-size:10.5px;color:var(--emerald);word-break:break-all">Tx: ${esc(r.txHash)}</div>` : ""}
+            <div style="display:flex;gap:8px;padding-top:4px">
+              <button class="btn btn-ghost" style="padding:5px 11px;font-size:11px" onclick="copyReceiptIndex(${idx})">📋 Copy Summary</button>
+              <a class="btn btn-ghost" style="padding:5px 11px;font-size:11px" target="_blank" rel="noopener noreferrer" href="${r.txHash && r.txHash.startsWith("0x") ? getNet(r.networkId).explorerTx + r.txHash : getNet(r.networkId).explorerAddr}">Explorer ↗</a>
+            </div>
+          </div>
+        `).join("");
+      }
+      document.getElementById("receiptsBackdrop").classList.add("open");
+    }
+
+    async function copyReceiptIndex(idx) {
+      const r = getReceipts()[idx];
+      if (r && await copyText(formatReceiptText(r))) toast("Receipt copied to clipboard!");
+    }
+    function closeReceiptsModal() {
+      document.getElementById("receiptsBackdrop").classList.remove("open");
+    }
+
+    function openSellModal() {
+      document.getElementById("sellBackdrop").classList.add("open");
+    }
+    function closeSellModal() {
+      document.getElementById("sellBackdrop").classList.remove("open");
+    }
+    function createLocalListing(e) {
+      e.preventDefault();
+      const newOffer = {
+        id: "custom-" + Date.now(),
+        game: document.getElementById("sGame").value,
+        cat: document.getElementById("sCat").value,
+        title: document.getElementById("sTitle").value.trim(),
+        price: parseFloat(document.getElementById("sPrice").value),
+        oldPrice: null,
+        unit: document.getElementById("sUnit").value.trim() || "Item",
+        stock: 10,
+        minQty: 1,
+        instant: document.getElementById("sDelivery").value === "instant",
+        eta: document.getElementById("sDelivery").value === "instant" ? 2 : 10,
+        server: document.getElementById("sServer").value.trim() || "Global",
+        warranty: 14,
+        specs: ["Direct Crypto", "Verified"],
+        seller: document.getElementById("sSeller").value.trim() || "EldoraOfficial",
+        sColor: "#ffc20a",
+        online: true,
+        rating: 100.0,
+        orders: 1
+      };
+      const prev = JSON.parse(localStorage.getItem(CUSTOM_OFFERS_KEY) || "[]");
+      localStorage.setItem(CUSTOM_OFFERS_KEY, JSON.stringify([newOffer, ...prev]));
+      closeSellModal();
+      e.target.reset();
+      renderGames();
+      renderOffers();
+      toast("Listing published live! Buyers pay directly to 0x594e…1Dc5.");
+    }
+
+    // Escape closes open modals
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closePayModal();
+        closeReceiptsModal();
+        closeSellModal();
+      }
+    });
+
+    // Init
+    renderGames();
+    renderCategoryTabs();
+    renderOffers();
+    renderSectionPayment();
+    renderReviews();
+    updateReceiptBadge();
+  </script>
+</body>
+</html>
